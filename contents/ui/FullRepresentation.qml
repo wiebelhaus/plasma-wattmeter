@@ -241,13 +241,14 @@ Item {
                 if (m.pp.inhibitionReason) notes.push(i18n("Performance mode is unavailable because %1.", m.reasonText(m.pp.inhibitionReason)));
                 if (m.pp.degradationReason && m.powerProfile === "performance")
                     notes.push(i18n("Performance may be reduced because %1.", m.reasonText(m.pp.degradationReason)));
-                const holds = m.pp.profileHolds || {};
-                for (const key of Object.keys(holds)) {
-                    const h = holds[key];
-                    if (typeof h === "string") notes.push(i18n("%1 is holding %2.", key, m.nameFor(h)));
-                    else if (h && (h.Profile || h.profile))
-                        notes.push(i18n("%1 is holding %2%3.", h.ApplicationId || h.applicationId || key,
-                                        m.nameFor(h.Profile || h.profile), (h.Reason || h.reason) ? " (" + (h.Reason || h.reason) + ")" : ""));
+                // A list of { name, icon, reason, profile } maps: powerdevil's
+                // PowerProfilesControl resolves the app ID to a display name.
+                const holds = m.pp.profileHolds || [];
+                for (let i = 0; i < holds.length; i++) {
+                    const h = holds[i];
+                    if (!h || !h.profile) continue;
+                    notes.push(i18n("%1 is holding %2%3.", h.name || i18n("An app"),
+                                    m.nameFor(h.profile), h.reason ? " (" + h.reason + ")" : ""));
                 }
                 return notes.join("\n");
             }
@@ -335,7 +336,7 @@ Item {
                 value: m.pluggedIn ? (isNaN(m.chargerMaxW) ? i18n("AC") : Math.round(m.chargerMaxW) + " W") : "—"
                 detail: !m.pluggedIn ? i18n("Unplugged")
                       : isNaN(m.contractV) ? i18n("Connected")
-                      : m.contractV.toFixed(0) + " V · " + (m.contractA % 0.1 > 0.001 ? m.contractA.toFixed(2) : m.contractA.toFixed(1)) + " A"
+                      : m.contractV.toFixed(0) + " V · " + (Math.abs(m.contractA * 10 - Math.round(m.contractA * 10)) > 0.01 ? m.contractA.toFixed(2) : m.contractA.toFixed(1)) + " A"
                 opacity: m.pluggedIn ? 1 : 0.55
             }
             Tile {

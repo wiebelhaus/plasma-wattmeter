@@ -10,6 +10,7 @@ KCM.SimpleKCM {
     property alias cfg_showChargeBar: chargeBar.checked
     property alias cfg_interval: interval.value
     property alias cfg_profileInPanel: profile.currentIndex
+    property alias cfg_fixedWidth: fixedWidth.checked
     property string cfg_sessions
     property string cfg_sessionsDefault
 
@@ -32,6 +33,13 @@ KCM.SimpleKCM {
             id: profile
             Kirigami.FormData.label: i18n("Power profile icon:")
             model: [i18n("Never"), i18n("When not Balanced"), i18n("Always")]
+        }
+        QQC2.CheckBox {
+            id: fixedWidth
+            Kirigami.FormData.label: i18n("Width:")
+            text: i18n("Fixed: keep room for the profile icon even when it's hidden")
+            // Only "When not Balanced" ever hides the icon, so that's the only case where this matters
+            enabled: profile.currentIndex === 1
         }
         RowLayout {
             Kirigami.FormData.label: i18n("Update every:")

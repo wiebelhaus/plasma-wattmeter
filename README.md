@@ -10,12 +10,13 @@ The panel shows a bolt and the live rate (`+6.1 W` while charging, `−8.3 W` on
 Next to the bolt, an icon shows the active power profile when it isn't Balanced (Breeze's
 rocket, leaf and gauge, bundled so icon themes can't swap them for look-alikes), and a thin bar underneath shows the charge
 level: green while charging, red at 20% or less on battery. The readout keeps a
-fixed width as the number changes; it only widens when the profile icon appears.
+fixed width as the number changes. By default it widens when the profile icon appears;
+set **Width** to fixed to always keep room for the icon so the panel never shifts.
 
 <p align="center"><img src="screenshots/panel-profile.png" width="700" alt="Panel readouts: charging and discharging on Performance, charging on Balanced, Power Save at low battery, Balanced with the icon set to Always"></p>
 
 Both can be changed in the widget's settings (**Power profile icon:** Never / When not
-Balanced / Always, and **Show charge level bar under the readout**).
+Balanced / Always, **Width:** fixed or dynamic, and **Show charge level bar under the readout**).
 
 Click it for a popup with:
 

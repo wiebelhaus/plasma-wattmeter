@@ -11,6 +11,9 @@
     <entry name="interval" type="Int"><default>2</default></entry>
     <!-- power profile icon in panel: 0 = never, 1 = when not Balanced, 2 = always -->
     <entry name="profileInPanel" type="Int"><default>1</default></entry>
+    <!-- true = always reserve room for the profile icon, so the widget never changes width;
+         false = widen only while the icon is shown -->
+    <entry name="fixedWidth" type="Bool"><default>false</default></entry>
     <!-- JSON array of finished charging sessions -->
     <entry name="sessions" type="String"><default>[]</default></entry>
   </group>
