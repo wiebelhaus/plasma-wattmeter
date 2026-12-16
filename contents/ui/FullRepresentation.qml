@@ -370,6 +370,78 @@ Item {
             colorA: m.stateColor
         }
 
+        // Apps using the most power
+        RowLayout {
+            visible: m.appPower.active && !m.appPower.failed
+            Layout.fillWidth: true
+            SectionTitle { text: i18n("Using the most power") }
+            Item { Layout.fillWidth: true }
+            PlasmaComponents.Label {
+                text: i18n("estimated")
+                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.85
+                opacity: 0.6
+            }
+        }
+        ColumnLayout {
+            id: appList
+            visible: m.appPower.active && !m.appPower.failed
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+            readonly property real rowH: Kirigami.Units.iconSizes.small + Kirigami.Units.smallSpacing
+            // Keep the tallest size reached since opening, so the popup doesn't jump around
+            Layout.minimumHeight: (Math.max(1, m.appPower.maxRows) + 1) * (rowH + spacing) - spacing
+            PlasmaComponents.Label {
+                visible: !m.appPower.measured || m.appPower.topApps.length === 0
+                Layout.preferredHeight: appList.rowH
+                verticalAlignment: Text.AlignVCenter
+                text: m.appPower.measured ? i18n("No app is using much power") : i18n("Measuring…")
+                opacity: 0.7
+            }
+            Repeater {
+                model: m.appPower.topApps.length
+                delegate: RowLayout {
+                    id: appRow
+                    required property int index
+                    readonly property var app: m.appPower.topApps[index] || ({ name: "", icon: "", watts: NaN })
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: appList.rowH
+                    spacing: Kirigami.Units.smallSpacing * 2
+                    Kirigami.Icon {
+                        source: appRow.app.icon || "application-x-executable"
+                        fallback: "application-x-executable"
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                    }
+                    PlasmaComponents.Label {
+                        text: appRow.app.name
+                        elide: Text.ElideRight
+                        Layout.fillWidth: true
+                    }
+                    PlasmaComponents.Label {
+                        visible: m.appPower.hasWatts
+                        text: "~" + m.fmtW(appRow.app.watts)
+                        font.features: { "tnum": 1 }
+                    }
+                }
+            }
+            RowLayout {
+                visible: m.appPower.measured && m.appPower.hasWatts
+                Layout.fillWidth: true
+                Layout.preferredHeight: appList.rowH
+                opacity: 0.6
+                PlasmaComponents.Label {
+                    text: i18n("Screen, Wi-Fi & other")
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+                PlasmaComponents.Label {
+                    text: "~" + m.fmtW(m.appPower.otherW)
+                    font.features: { "tnum": 1 }
+                }
+            }
+            Item { Layout.fillHeight: true }
+        }
+
         // Battery details
         SectionTitle { text: i18n("Battery") }
         GridLayout {

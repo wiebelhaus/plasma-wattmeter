@@ -27,6 +27,7 @@ Click it for a popup with:
   (each can be unblocked)
 - Tiles for the charger (rated W, negotiated V × A), the system draw and the battery rate
 - A graph of battery and system wattage over the last 10 minutes
+- The 4 apps using the most power, with estimated watts (can be turned off in settings)
 - Battery health, cycle count, temperature, capacity vs. design, and voltage/current
 - Charger details: negotiated power, protocol, port and offered voltages, plus this session's average and peak rate
 - Batteries of other devices (mouse, keyboard, headset...), when UPower reports any
@@ -72,6 +73,20 @@ Without it, the System figure is shown only while on battery.
 RAPL counters are restricted because the per-core and package counters can leak
 information through timing side channels. `psys` measures the whole platform
 and is coarser, but making it readable is still a trade-off.
+
+## Per-app power
+
+The app list is an **estimate**: laptops only measure total power, not power per app.
+Every 15 seconds (5 while the popup is open), `contents/code/apps.py` (needs Python 3) reads each app's CPU
+time from its systemd cgroup and its GPU time from the graphics driver. The whole-laptop
+draw, minus an idle floor the widget learns, is then shared out by how busy each app was
+over the last 30 seconds. The ranking is more reliable than the watts.
+
+- Apps under about 0.3 W are left out and counted in "Screen, Wi-Fi & other".
+- Games started from Steam may be counted as Steam, and programs run in a terminal count
+  as the terminal.
+- KWin's own GPU use isn't readable without root, so it isn't listed separately.
+- With no whole-laptop sensor and the charger plugged in, only the ranking is shown.
 
 ## How it works
 

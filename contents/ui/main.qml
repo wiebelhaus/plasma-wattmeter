@@ -348,6 +348,17 @@ PlasmoidItem {
         onTriggered: exec.connectSource("sh '" + root.script + "'")
     }
 
+    // Per-app power estimate: every 15 s in the background, every 5 s while on screen
+    readonly property alias appPower: appEstimator
+    AppPower {
+        id: appEstimator
+        active: Plasmoid.configuration.showApps
+        visibleNow: root.expanded || Plasmoid.formFactor === PlasmaCore.Types.Planar
+        powerHistory: root.historySystem
+        historyInterval: Math.max(1, Plasmoid.configuration.interval)
+        pluggedIn: root.pluggedIn
+    }
+
     // ---- representations ---------------------------------------------------
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar ? fullRepresentation : compactRepresentation
     compactRepresentation: CompactRepresentation { m: root }

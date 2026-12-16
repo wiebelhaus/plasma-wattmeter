@@ -11,6 +11,7 @@ KCM.SimpleKCM {
     property alias cfg_interval: interval.value
     property alias cfg_profileInPanel: profile.currentIndex
     property alias cfg_fixedWidth: fixedWidth.checked
+    property alias cfg_showApps: showApps.checked
     property string cfg_sessions
     property string cfg_sessionsDefault
 
@@ -45,6 +46,11 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Update every:")
             QQC2.SpinBox { id: interval; from: 1; to: 30 }
             QQC2.Label { text: i18n("seconds") }
+        }
+        QQC2.CheckBox {
+            id: showApps
+            Kirigami.FormData.label: i18n("Popup:")
+            text: i18n("List the apps using the most power (estimated)")
         }
         QQC2.Button {
             Kirigami.FormData.label: i18n("Charging history:")
